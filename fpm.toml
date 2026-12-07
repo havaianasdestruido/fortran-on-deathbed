@@ -1,0 +1,21 @@
+name = "fortran-on-deathbed"
+version = "0.1.0"
+license = "MIT"
+author = "Fortran-On-Deathbed contributors"
+description = "A Rails-style Fortran framework that exports static sites."
+
+[fortran]
+standard = "2018"
+
+[build]
+auto-tests = true
+
+[install]
+
+[library]
+source-dir = "src"
+
+[[test]]
+name = "foundation"
+source-dir = "test"
+main = "test_foundation.f90"
