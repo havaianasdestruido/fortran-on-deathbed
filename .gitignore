@@ -1,0 +1,21 @@
+# fpm build artifacts
+build/
+
+# Fortran / C compiler outputs
+*.mod
+*.smod
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.out
+
+# Note: dist/ currently tracks the hand-written Phase 00 placeholder page
+# (dist/index.html and dist/.nojekyll). It will be git-ignored once static
+# output is generated at build time (Phase 01+).
+
+# Editor and OS files
+.DS_Store
+*~
+*.swp

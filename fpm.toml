@@ -1,0 +1,41 @@
+# Target toolchain: gfortran >= 13, Fortran 2018 (enforced via -std=f2018 in CI;
+# fpm.toml does not natively validate compiler versions or language standards).
+name = "deathbed"
+version = "0.0.1"
+license = "MIT"
+author = "Fortran-On-Deathbed contributors"
+maintainer = "@havaianasdestruido"
+copyright = "Copyright 2026, Fortran-On-Deathbed contributors"
+description = "A Rails-style static web framework in modern Fortran for GitHub Pages"
+homepage = "https://github.com/havaianasdestruido/fortran-on-deathbed"
+keywords = ["web", "static-site-generator", "github-pages", "fortran"]
+
+[build]
+auto-executables = false
+auto-tests = false
+auto-examples = false
+
+[install]
+library = false
+
+[fortran]
+implicit-typing = false
+implicit-external = false
+source-form = "free"
+
+[library]
+source-dir = "src"
+
+[[executable]]
+name = "deathbed"
+source-dir = "app"
+main = "main.f90"
+
+[[test]]
+name = "deathbed-test"
+source-dir = "test"
+main = "main.f90"
+
+[dev-dependencies]
+test-drive.git = "https://github.com/fortran-lang/test-drive"
+test-drive.tag = "v0.6.1"
