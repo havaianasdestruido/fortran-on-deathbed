@@ -1,0 +1,42 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install gfortran
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gfortran
+
+      - name: Verify gfortran >= 13
+        run: |
+          gfortran --version
+          major="$(gfortran -dumpversion | cut -d. -f1)"
+          if [ "$major" -lt 13 ]; then
+            echo "::error::gfortran >= 13 is required (found $major)"
+            exit 1
+          fi
+
+      - name: Setup fpm
+        uses: fortran-lang/setup-fpm@v12
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build (Fortran 2018)
+        run: fpm build --compiler gfortran --flag "-std=f2018 -Wall -Wextra -Wpedantic -fcheck=all"
+
+      - name: Run tests (Fortran 2018)
+        run: fpm test --compiler gfortran --flag "-std=f2018 -Wall -Wextra -Wpedantic -fcheck=all"

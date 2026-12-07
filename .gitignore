@@ -1,0 +1,13 @@
+# Fortran Package Manager build output
+build/
+
+# Fortran compiler artifacts
+*.mod
+*.smod
+*.o
+*.a
+*.so
+*.out
+
+# Note: dist/index.html and dist/.nojekyll are hand-written and tracked for
+# Phase 00. Ignore dist/ once Phase 01 generates it via `deathbed embalm`.
