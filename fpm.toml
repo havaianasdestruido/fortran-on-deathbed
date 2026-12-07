@@ -1,0 +1,18 @@
+name = "fortran-on-deathbed"
+version = "0.1.0"
+license = "MIT"
+author = "Fortran-On-Deathbed contributors"
+description = "A Rails-style Fortran framework targeting static GitHub Pages sites"
+
+[build]
+auto-executables = true
+auto-tests = true
+auto-examples = true
+
+[fortran]
+implicit-typing = false
+implicit-external = false
+
+[dependencies]
+
+[dev-dependencies]

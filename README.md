@@ -8,7 +8,7 @@ Inspired by [cobol-on-wheelchair](https://github.com/azac/cobol-on-wheelchair).
 
 ## Status
 
-🚧 **Planning.** Nothing below exists yet. See [PLAN.md](PLAN.md) for the roadmap.
+🚧 **Foundation (Phase 00).** The repository skeleton, minimal test harness, CI, and a hand-written static Pages hello page are in place. See [PLAN.md](PLAN.md) for the roadmap.
 
 ## The idea
 
@@ -46,12 +46,17 @@ deathbed embalm          # export to dist/
 
 Push `dist/` to GitHub Pages (a workflow is generated for you).
 
-## Requirements
+## Phase 00: build, test, and deploy
 
-- `gfortran` ≥ 13
-- [`fpm`](https://fpm.fortran-lang.org/)
-- SQLite
+Requirements: `gfortran` ≥ 13 (Fortran 2018) and [`fpm`](https://fpm.fortran-lang.org/).
+
+```sh
+fpm build
+fpm test
+```
+
+GitHub Actions runs both commands on Linux for pushes and pull requests. The Pages workflow uploads the hand-written `dist/` directory and deploys it to GitHub Pages on pushes to `main` (or via **Actions → Deploy static hello page → Run workflow**). Enable GitHub Pages with **GitHub Actions** as the build and deployment source in repository settings. The workflow publishes `dist/index.html`; it does not yet invoke a framework exporter.
 
 ## License
 
-MIT
+MIT; see [LICENSE](LICENSE).
